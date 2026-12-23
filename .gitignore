@@ -12,3 +12,15 @@ wheels/
 
 # Claude files
 CLAUDE.md
+
+# MacOS files
+**/.DS_Store
+
+# macOS
+.DS_Store
+
+# Local copies of raw data (git is the backup)
+data/backup/
+
+# Personal notes: never public
+private/
