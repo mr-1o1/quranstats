@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use QuranStats in research, please cite it as below, and also cite its data sources."
+title: "QuranStats: verifiable quantitative statistics of the Quran's text"
+type: software
+authors:
+  - given-names: Hanzla
+    family-names: Khalid
+repository-code: "https://github.com/mr-1o1/quranstats"
+url: "https://quranstats.com"
+license: AGPL-3.0-or-later
+version: 0.1.0
+keywords:
+  - Quran
+  - Quranic Arabic
+  - corpus linguistics
+  - morphology
+  - text statistics
+references:
+  - type: data
+    title: "Tanzil Quran Text (Uthmani, Version 1.1)"
+    authors:
+      - name: Tanzil Project
+    url: "https://tanzil.net"
+    license: CC-BY-3.0
+  - type: data
+    title: "Quranic Arabic Corpus, morphology version 0.4"
+    authors:
+      - given-names: Kais
+        family-names: Dukes
+    url: "https://corpus.quran.com"

@@ -40,4 +40,8 @@ M0 Kickoff → M1 Data → M2 Database → M3 API → M4 UI → M5 Production (l
 M7 Semantic & cross-language search. Tracked as GitHub milestones.
 
 ## Licence
-Code licence: to be decided. Data files keep their original licences above.
+Code: [GNU AGPL-3.0-or-later](LICENSE). Data files in `data/` keep their original licences (see above).
+
+## Citing
+If you use QuranStats in research, please cite it. Use GitHub's "Cite this repository" button
+(see [`CITATION.cff`](CITATION.cff)), and also cite the Tanzil Project and the Quranic Arabic Corpus.

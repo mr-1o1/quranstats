@@ -3,8 +3,10 @@ name = "quranstats"
 version = "0.1.0"
 description = "Quantifying Qur'an"
 readme = "README.md"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
 authors = [
-    { name = "Hanzla", email = "" }
+    { name = "Hanzla Khalid" }
 ]
 requires-python = ">=3.11"
 dependencies = [
