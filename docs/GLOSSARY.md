@@ -1,6 +1,7 @@
 # Glossary
 
 Every term or abbreviation used in this project, in one line. Add a line whenever you meet a new one.
+For plain-language explanations with examples, see [`CONCEPTS.md`](CONCEPTS.md).
 
 ## Project process
 | Term | Meaning |
@@ -8,8 +9,8 @@ Every term or abbreviation used in this project, in one line. Add a line wheneve
 | **M0, M1, …** | Milestone: a roadmap stage (see `CLAUDE.md`). M0 = Kickoff, M1 = Data, M2 = Database… |
 | **Ticket / Issue** | One unit of work inside a milestone, tracked as a GitHub Issue (#1, #2…). |
 | **ADR** | Architecture Decision Record: one file per technical decision, in `docs/adr/NNN-title.md`. Format: Context → Options → Decision → Consequences. |
-| **LOG.md** | `docs/learning/LOG.md`: my own-words notes. A ticket is done only once its entry is written. |
-| **Meeting log** | `docs/meetings/YYYY-MM-DD.md`: what happened in each session. |
+| **LOG.md** | `private/LOG.md` (not public): my own-words notes. A ticket is done only once its entry is written. |
+| **Meeting log** | `private/meetings/YYYY-MM-DD.md` (not public): what happened in each session. |
 
 ## Python tooling
 | Term | Meaning |
@@ -35,7 +36,9 @@ Every term or abbreviation used in this project, in one line. Add a line wheneve
 | Term | Meaning |
 |---|---|
 | **Root** | The 3–4 core consonants a word family is built from, e.g. ر ح م (rHm) → رحمن، رحيم، رحمة. |
-| **Lemma** | The dictionary form of a word. |
+| **Lemma** | The dictionary entry a word belongs to: كِتَٰبُ، كِتَٰبِ، كِتَٰبَ all → lemma كِتَٰب. Like *ran, runs* → *run*. |
+| **Morphology** | The study of a word's parts (prefix, stem, suffix) and what each adds. The QAC file is our morphology data. |
+| **Case** | A noun's role in the sentence, shown by its last vowel: NOM (-u), ACC (-a), GEN (-i). |
 | **POS** | Part of speech: noun (N), verb (V), preposition (P), adjective (ADJ), proper noun (PN)… |
 | **Segment** | A piece of a word in QAC: بِسْمِ = `bi` (prefix) + `somi` (stem). Location `(surah:ayah:word:segment)`. |
 | **Buckwalter** | Writing Arabic with one ASCII character per Arabic character, reversibly: `bisomi` = بِسْمِ. |
