@@ -8,7 +8,7 @@ roots, lemmas and grammar. No interpretation, just numbers, each traceable to it
 ## Quick start
 Requires [uv](https://docs.astral.sh/uv/).
 ```bash
-git clone git@github.com:mr-1o1/quranstats.git
+git clone https://github.com/mr-1o1/quranstats.git
 cd quranstats
 uv sync          # installs Python 3.11 + exact dependency versions from uv.lock
 ```
