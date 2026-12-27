@@ -2,6 +2,7 @@
 
 Every term or abbreviation used in this project, in one line. Add a line whenever you meet a new one.
 For plain-language explanations with examples, see [`CONCEPTS.md`](CONCEPTS.md).
+For every number and field in the data (juz, hizb, page, QAC codes), see [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 
 ## Project process
 | Term | Meaning |
@@ -41,7 +42,7 @@ For plain-language explanations with examples, see [`CONCEPTS.md`](CONCEPTS.md).
 | **Case** | A noun's role in the sentence, shown by its last vowel: NOM (-u), ACC (-a), GEN (-i). |
 | **POS** | Part of speech: noun (N), verb (V), preposition (P), adjective (ADJ), proper noun (PN)… |
 | **Segment** | A piece of a word in QAC: بِسْمِ = `bi` (prefix) + `somi` (stem). Location `(surah:ayah:word:segment)`. |
-| **Buckwalter** | Writing Arabic with one ASCII character per Arabic character, reversibly: `bisomi` = بِسْمِ. |
+| **Buckwalter** | A swap table: each Arabic letter/mark ↔ one English keyboard character, so Arabic can be stored as plain text and converted back exactly. `bisomi` = بِسْمِ. Used by the QAC file. See CONCEPTS §8. |
 | **Normalization** | Simplifying text for search (strip diacritics, unify alef forms). Only in derived columns, never on the source. |
 
 ## Text encoding

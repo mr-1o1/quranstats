@@ -1,6 +1,6 @@
 # Data sources
 
-Fact sheet for every raw file in `data/`. The *why* is in `docs/adr/001-data-sources.md`.
+Fact sheet for every raw file in `data/`. The *why* is in `docs/adr/001-data-sources.md`; what every field means is in `docs/DATA_DICTIONARY.md`.
 Raw files are never edited. To check a file is untouched: `shasum -a 256 data/<file>`.
 
 ## 1. Quran text: `data/quran-uthmani.txt`
