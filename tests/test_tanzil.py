@@ -103,7 +103,7 @@ def test_first_verse(text):
     #
     # Tanzil writes shadda (U+0651) BEFORE fatha (U+064E). Typing the marks in the
     # other order looks identical on screen but is a different string, so this
-    # literal was copied from the file, not typed. See docs/CONCEPTS.md §9.
+    # literal was copied from the file, not typed. See docs/CONCEPTS.md section 9.
     # Do NOT retype or reformat this literal: some editors and AI assistants silently
     # reorder the marks (this happened while writing this test). Paste it from the file.
     assert text.iloc[0]["text"] == "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"

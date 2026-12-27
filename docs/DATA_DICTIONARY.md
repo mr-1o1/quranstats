@@ -124,9 +124,9 @@ at quarter 4*n*−3 (hizb 1 = quarter 1, hizb 2 = quarter 5, and so on).
 **Built-in cross-checks (future tests):** the `rukus` of all surahs add up to 556, which matches
 the 556 `<ruku>` markers. The last surah's `start` + `ayas` = 6230 + 6 = 6,236.
 
-### 3.3 `quranic-corpus-morphology-0.4.zip`: the grammar (QAC)
+### 3.3 `quranic-corpus-morphology-0.4.txt`: the grammar (QAC)
 
-A zip with one tab-separated text file inside. After a 56-line licence header there are 128,219
+A tab-separated text file (QAC publishes it inside a zip; we store it extracted). After a 56-line licence header there are 128,219
 rows, **one per segment** (word piece), with 4 columns:
 
 ```
@@ -137,7 +137,7 @@ LOCATION      FORM         TAG   FEATURES
 | Column | Meaning | In the example |
 |---|---|---|
 | `LOCATION` | `(surah:ayah:word:segment)` | surah 2, ayah 2, **word 7, piece 3** |
-| `FORM` | the piece as written, in Buckwalter (see CONCEPTS §8) | مُتَّقِينَ |
+| `FORM` | the piece as written, in Buckwalter (see CONCEPTS section 8) | مُتَّقِينَ |
 | `TAG` | part of speech, in short | `N` = noun |
 | `FEATURES` | everything else, separated by `\|` | see below |
 
@@ -148,8 +148,8 @@ After that come key:value pairs and codes:
 | Code | Meaning | Example |
 |---|---|---|
 | `POS:N` | part of speech (same as TAG) | noun |
-| `LEM:…` | lemma, the dictionary entry (CONCEPTS §4) | `mut~aqiyn`, "God-conscious one" |
-| `ROOT:…` | root, the word family (CONCEPTS §5) | `wqy`, the idea of guarding |
+| `LEM:…` | lemma, the dictionary entry (CONCEPTS section 4) | `mut~aqiyn`, "God-conscious one" |
+| `ROOT:…` | root, the word family (CONCEPTS section 5) | `wqy`, the idea of guarding |
 | `M` / `F` | masculine / feminine | |
 | `S` / `D` / `P` | singular / dual (two) / plural, often combined: `MP` = masculine plural | `MP` |
 | `NOM` / `ACC` / `GEN` | case: subject / object / after a preposition | `GEN` (after لِ "for") |

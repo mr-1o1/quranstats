@@ -14,16 +14,18 @@ Raw files are never edited. To check a file is untouched: `shasum -a 256 data/<f
 | License | Creative Commons Attribution 3.0 + Tanzil terms: verbatim only, no changes, credit "Tanzil Project" + link to tanzil.net, keep copyright notice |
 | SHA-256 | `6933e133dd56db778c801bf738848454e43648105a151e8d84d86a7cae39ec5f` |
 
-## 2. Morphology: `data/quranic-corpus-morphology-0.4.zip`
+## 2. Morphology: `data/quranic-corpus-morphology-0.4.txt`
 | | |
 |---|---|
 | Source | Quranic Arabic Corpus (Kais Dukes, Univ. of Leeds), https://corpus.quran.com/download/ |
 | Version | v0.4 (file dated 2011-05-01) |
 | Downloaded | 2026-12-22 |
-| Contents | `quranic-corpus-morphology-0.4.txt`: tab-separated `LOCATION FORM TAG FEATURES`, one row per word segment (128,219 rows; 77,429 words per QAC FAQ), Buckwalter transliteration, license header in lines 1–56 |
+| Download | Published as `quranic-corpus-morphology-0.4.zip`, containing one file. Extracted unchanged on 2026-12-26; the repo stores the extracted `.txt` (see `adr/003-store-qac-as-txt.md`) |
+| Contents | Tab-separated `LOCATION FORM TAG FEATURES`, one row per word segment (128,219 rows; 77,429 words per QAC FAQ), Buckwalter transliteration, license header in lines 1–56 |
 | License | GNU GPL + terms: verbatim only, no changes, credit "Quranic Arabic Corpus" + link to corpus.quran.com, keep copyright notice. FAQ: non-commercial, research use, citation requested |
 | Permission | Email to sckd@leeds.ac.uk on 2026-12-22 bounced (550 5.4.1, address no longer exists). Proceeding under the file header's terms |
-| SHA-256 | `fda26f87cc58b42fc992a3ad666a562805b636f34bcecb46326d048337ca7999` |
+| SHA-256 (`.txt`, in repo) | `a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46` |
+| SHA-256 (`.zip`, as downloaded) | `fda26f87cc58b42fc992a3ad666a562805b636f34bcecb46326d048337ca7999`. To verify the chain: download the zip from corpus.quran.com, check this hash, then `unzip -p <zip> \| shasum -a 256` gives the `.txt` hash above |
 
 ## 3. Metadata: `data/quran-data.xml`
 | | |

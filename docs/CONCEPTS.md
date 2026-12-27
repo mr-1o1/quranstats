@@ -21,7 +21,7 @@ them we need three different things, and no single source provides all three:
 | File | From | What's in it | What it lets us answer |
 |---|---|---|---|
 | `quran-uthmani.txt` | **Tanzil** | The Arabic text itself, one verse per line: `2\|2\|ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ…` | "What does verse 2:2 say?" "How often does this exact spelling appear?" |
-| `quranic-corpus-morphology-0.4.zip` | **QAC** | No readable text. A *description* of every word: its pieces, lemma, root, part of speech and grammar (in ASCII) | "How often does the *lemma* kitāb appear?" "All words from root k-t-b?" "How many verbs?" |
+| `quranic-corpus-morphology-0.4.txt` | **QAC** | No readable text. A *description* of every word: its pieces, lemma, root, part of speech and grammar (in ASCII) | "How often does the *lemma* kitāb appear?" "All words from root k-t-b?" "How many verbs?" |
 | `quran-data.xml` | **Tanzil** | Facts *about* each surah: name, number of ayat, Meccan/Medinan, juz and page divisions | "How many ayat in surah 2?" "Counts per Meccan vs Medinan surah?" |
 
 Think of a library book. **Tanzil text** is the book itself. **QAC** is a linguist's notes on every
@@ -46,7 +46,7 @@ If two independent files agree, a mistake in either one would show up. This is h
 
 - **Surah**: a chapter. The Quran has **114**.
 - **Ayah** (plural *ayat*): a verse. There are **6,236** in the counting we use (Tanzil, Kufan count).
-- **Word**: anything written between two spaces. Simple in English. In Arabic it isn't (see §2).
+- **Word**: anything written between two spaces. Simple in English. In Arabic it isn't (see section 2).
 
 Every word has an **address** like `2:2:3`, meaning surah 2, ayah 2, word 3.
 That address is how every number on the site can be traced back to the exact spot in the text.
@@ -81,9 +81,9 @@ what each part adds. (Biologists use the same word for the shape of plants and a
 In this project, "morphology data" means the QAC file. For every segment it records:
 
 - what kind of piece it is (prefix, stem, suffix)
-- its **part of speech** (§6)
-- its **lemma** (§4) and **root** (§5)
-- grammar details such as gender, number and case (§7)
+- its **part of speech** (section 6)
+- its **lemma** (section 4) and **root** (section 5)
+- grammar details such as gender, number and case (section 7)
 
 That's what lets us answer questions like "how often does this *word* appear?" instead of only
 "how often does this exact *spelling* appear?"
@@ -165,7 +165,7 @@ QAC rows end with codes like `M`, `MP`, `GEN`. They describe the word's grammar:
 - **Number**: `S` singular, `D` dual (exactly two; English has no dual), `P` plural. `MP` = masculine plural.
 - **Case**: the role a noun plays, shown by its last vowel:
   `NOM` subject (*-u*), `ACC` object (*-a*), `GEN` after a preposition, or "of" (*-i*).
-  This is why *kitābu / kitāba / kitābi* in §4 differ.
+  This is why *kitābu / kitāba / kitābi* in section 4 differ.
 
 ## 8. Buckwalter: a secret code for writing Arabic with an English keyboard
 
@@ -208,7 +208,7 @@ Each character stands for **one** Arabic letter or mark. Some you'd guess, some 
 ```
 
 Notice that `~` (shadda) comes **before** `a` (fatha). That's the same order Tanzil uses
-(see the note on mark order in §9). This is one reason QAC and Tanzil line up so well.
+(see the note on mark order in section 9). This is one reason QAC and Tanzil line up so well.
 
 ### What Buckwalter is *not*
 It is **not a guide to pronunciation**. "bismillah" in a book is written so you can say it.

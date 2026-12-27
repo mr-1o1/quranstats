@@ -1,5 +1,5 @@
 # ADR-001: Data sources for Quran text, morphology and metadata
-Date: 2026-12-23 · Status: Accepted
+Date: 2026-12-23 · Status: Accepted · Amended by ADR-003 (QAC stored as extracted .txt)
 
 ## Context
 QuranStats needs (a) the Quran text, (b) per-word grammar data (root, lemma, part of speech)
