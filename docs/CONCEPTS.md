@@ -4,13 +4,43 @@ QuranStats counts things in the Quran. To count anything you first have to agree
 "a word" is, and in Arabic that's harder than it sounds. This page explains the ideas behind
 our numbers, starting from zero. It assumes no Arabic and no linguistics.
 
-For one-line definitions, see [`GLOSSARY.md`](GLOSSARY.md).
+For one-line definitions, see [`GLOSSARY.md`](GLOSSARY.md). For every number, field and code
+in the data files (juz, page, `GEN`…), see [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 
 > All examples are real rows from our copy of the Quranic Arabic Corpus (QAC v0.4).
 > Counts marked *(provisional)* came from a quick text search. They become official
 > once the M1 parsing code reproduces them and they're added to the verification checks.
 
 ---
+
+## 0. Where our data comes from, and why there are three files
+
+The text alone can't answer questions like "how often does the word *book* appear?" To answer
+them we need three different things, and no single source provides all three:
+
+| File | From | What's in it | What it lets us answer |
+|---|---|---|---|
+| `quran-uthmani.txt` | **Tanzil** | The Arabic text itself, one verse per line: `2\|2\|ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ…` | "What does verse 2:2 say?" "How often does this exact spelling appear?" |
+| `quranic-corpus-morphology-0.4.zip` | **QAC** | No readable text. A *description* of every word: its pieces, lemma, root, part of speech and grammar (in ASCII) | "How often does the *lemma* kitāb appear?" "All words from root k-t-b?" "How many verbs?" |
+| `quran-data.xml` | **Tanzil** | Facts *about* each surah: name, number of ayat, Meccan/Medinan, juz and page divisions | "How many ayat in surah 2?" "Counts per Meccan vs Medinan surah?" |
+
+Think of a library book. **Tanzil text** is the book itself. **QAC** is a linguist's notes on every
+word in it. **Metadata** is the catalogue card.
+
+**Why use two organisations instead of one?**
+- **Tanzil** specialises in an accurate, verified *text*. It has no grammar data.
+- **QAC** (University of Leeds) spent years annotating every word's grammar by hand. It doesn't
+  publish the text in a form meant for display, only Buckwalter ASCII.
+- They fit together because QAC's annotations were made on Tanzil's Uthmani text. Word 3 of 2:2 in
+  one file is word 3 of 2:2 in the other. (There are a few exceptions, such as pause marks, which M1 slice 4 handles.)
+
+**Why the sources also check each other.** Every check that passes builds trust in the numbers:
+- the text has 6,236 lines, and the metadata's ayat counts also add up to 6,236;
+- QAC's segments, converted back to Arabic, should spell out the same words Tanzil has.
+
+If two independent files agree, a mistake in either one would show up. This is how we earn
+"verifiable" (see `PRODUCT_BRIEF.md`). The exact versions, licences and checksums are in
+`DATA_SOURCES.md`, and the reasons for each choice are in `adr/001-data-sources.md`.
 
 ## 1. The text: surah, ayah, word
 
@@ -137,15 +167,57 @@ QAC rows end with codes like `M`, `MP`, `GEN`. They describe the word's grammar:
   `NOM` subject (*-u*), `ACC` object (*-a*), `GEN` after a preposition, or "of" (*-i*).
   This is why *kitābu / kitāba / kitābi* in §4 differ.
 
-## 8. Writing Arabic in plain ASCII: Buckwalter
+## 8. Buckwalter: a secret code for writing Arabic with an English keyboard
 
-The QAC file doesn't use Arabic letters. It uses **Buckwalter transliteration**: one Latin
-character for each Arabic character, chosen so that you can convert back with no loss.
+**The short version:** Buckwalter is a **swap table**. Every Arabic letter and every vowel mark
+gets exactly one English keyboard character. Swap them one by one and you get Arabic back, with
+nothing lost. It's like a cipher, except it's public and the purpose isn't secrecy.
 
-`bisomi` → بِسْمِ (b = ب, i = kasra vowel, s = س, o = sukun "no vowel", m = م)
+### Why would anyone do this?
+In the 1990s many computers and programs could not show or store Arabic letters. Text came out
+as garbage (see *mojibake* in the glossary). The linguist **Tim Buckwalter** solved this by
+writing Arabic using only the basic keyboard characters that every computer could handle.
+Researchers still use his system because it's plain, exact and easy to process with code. The QAC
+file is written entirely in it. That's why its rows look like gibberish:
 
-It looks strange but it's exact: an older or simpler program can't garble it, and it converts
-back to the original Arabic letter for letter. Converting it is M1 slice 3.
+```
+(1:1:2:1)   {ll~ahi   PN   …
+```
+
+### How to read it
+Each character stands for **one** Arabic letter or mark. Some you'd guess, some you wouldn't:
+
+| Buckwalter | Arabic | What it is | Guessable? |
+|---|---|---|---|
+| `b` `s` `m` `l` `k` `t` | ب س م ل ك ت | letters that sound like the English ones | yes |
+| `h` / `H` | ه / ح | two *different* letters: lowercase and uppercase matter! | no |
+| `E` | ع | the letter ʿayn | no |
+| `*` | ذ | the letter dhal | no |
+| `{` | ٱ | alef with a wasla mark (silent alef) | no |
+| `a` `i` `u` | َ ِ ُ | the three short-vowel marks (fatha, kasra, damma) | sort of |
+| `o` | ْ | sukun: "no vowel here" | no |
+| `~` | ّ | shadda: "double this letter" | no |
+| `` ` `` | ٰ | small "dagger" alef written above a letter | no |
+
+### Worked example: the word *Allah* from 1:1
+`{ll~ahi`, one character at a time:
+
+```
+{   l   l   ~   a   h   i
+ٱ   ل   ل   ّ    َ   ه   ِ      →   ٱللَّهِ
+```
+
+Notice that `~` (shadda) comes **before** `a` (fatha). That's the same order Tanzil uses
+(see the note on mark order in §9). This is one reason QAC and Tanzil line up so well.
+
+### What Buckwalter is *not*
+It is **not a guide to pronunciation**. "bismillah" in a book is written so you can say it.
+Buckwalter's `bisomi` is written so a **computer can convert it back exactly**: `o` isn't a
+vowel you pronounce, it's the "no vowel" mark.
+
+### Do you need to learn it?
+No. In M1 slice 3 (issue #8) we write a converter, and from then on the site shows only
+real Arabic. You only need to recognise it when you open the QAC file.
 
 ## 9. Diacritics and normalization
 
@@ -156,6 +228,13 @@ People searching usually type *without* those marks, and sometimes use a differe
 same letter (أ إ آ ٱ are all variants of alef). **Normalization** means making a simplified copy
 of the text, for example by removing diacritics and merging the alef variants, so that a search for
 `كتاب` finds `ٱلْكِتَٰبُ`.
+
+**Watch out: the same letters can be two different strings.** When a letter has two marks,
+such as shadda + fatha on the لّ in ٱللَّهِ, the computer stores them one after the other, and the
+order can differ. Tanzil stores shadda first. If you type fatha first, it looks *identical* on
+screen, but to a computer it's a different string, so an exact comparison fails. (Our first test
+failed for exactly this reason.) Normalization has to put marks in a consistent order,
+or remove them, before comparing.
 
 **Rule:** we never change the Quran text itself. Normalization only creates a *separate*
 search column next to the original. What you see on screen is always the verbatim source.
