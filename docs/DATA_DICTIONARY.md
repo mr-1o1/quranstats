@@ -5,8 +5,16 @@ This page explains **every number, field and code** in our three data files, in 
 - *Why* we have these files and *how words work* (lemma, root…): [`CONCEPTS.md`](CONCEPTS.md)
 - Versions, licences, checksums: [`DATA_SOURCES.md`](DATA_SOURCES.md)
 
-**Status column:** ✅ = checked by an automated test in `tests/` · 🔢 = counted from the file but
-not yet tested, so treat it as provisional until a test reproduces it.
+**Status column:** ✅ = our code computes it from the file in `data/`, and the named test checks it on every
+run (`uv run pytest -v`) · 🔢 = counted from the file but not yet tested, so treat it as provisional
+until a test reproduces it.
+
+**What ✅ does and doesn't mean.** It means *our code, reading the source file, gets this number every
+time*. It doesn't mean an outside authority confirms it. Where the source itself also publishes the number
+(6,236 by Tanzil, 77,429 in QAC's FAQ), the "Where it comes from" column says so. That's the
+strongest case: two independent routes to the same number. Numbers like 1,642 roots are *counts we
+made*, and they depend on a counting rule (here: distinct QAC spellings). Change the rule, for example
+by merging spelling variants, and the number changes.
 
 > **Why the 🔢 mark matters:** this page first said QAC has 1,803 roots. That came from a quick
 > search pattern that ran past the end of a line and counted junk. When the real parser and its
@@ -19,8 +27,8 @@ not yet tested, so treat it as provisional until a test reproduces it.
 
 | Number | What it is | Where it comes from | Status |
 |---|---|---|---|
-| **114** | surahs (chapters) | text + metadata | ✅ |
-| **6,236** | ayat (verses) in total, in the Kufan count used by Tanzil and the Madina Mushaf | text + metadata | ✅ |
+| **114** | surahs (chapters) | text + metadata | ✅ `test_tanzil.py::test_surah_count` |
+| **6,236** | ayat (verses) in total, in the Kufan count used by Tanzil and the Madina Mushaf | text + metadata; also published by Tanzil | ✅ `test_tanzil.py::test_verse_count`, `::test_metadata_total_is_6236` |
 | **86 / 28** | surahs classed Meccan / Medinan | metadata | 🔢 |
 | **4,613 / 1,623** | ayat in Meccan / Medinan surahs | metadata | 🔢 |
 | **286** | ayat in the longest surah (2, Al-Baqara) | metadata | 🔢 |
@@ -33,10 +41,10 @@ not yet tested, so treat it as provisional until a test reproduces it.
 | **604** | pages of the standard Madina Mushaf | metadata | 🔢 |
 | **15** | places of prostration (sajda) | metadata | 🔢 |
 | **82,260** | pieces of text between spaces in the Tanzil verses | text | 🔢 |
-| **77,429** | words, according to QAC | QAC | ✅ |
-| **128,219** | segments (word pieces) in QAC | QAC | ✅ |
-| **1,642** | distinct roots in QAC | QAC | ✅ |
-| **4,832** | distinct lemmas in QAC | QAC | ✅ |
+| **77,429** | words, according to QAC | QAC file; also published in QAC's FAQ | ✅ `test_qac.py::test_word_count` |
+| **128,219** | segments (word pieces) in QAC | QAC file (number of data rows) | ✅ `test_qac.py::test_segment_count` |
+| **1,642** | distinct roots in QAC | QAC file (distinct `ROOT:` values) | ✅ `test_qac.py::test_distinct_roots_and_lemmas` |
+| **4,832** | distinct lemmas in QAC | QAC file (distinct `LEM:` values) | ✅ `test_qac.py::test_distinct_roots_and_lemmas` |
 
 > **Why 82,260 and 77,429 aren't the same "word count":** the difference is 4,831.
 > Tanzil's text has small *pause marks* (ۚ ۖ ۗ …) and the sajda sign ۩, each separated by spaces,
