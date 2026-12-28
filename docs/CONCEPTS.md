@@ -8,8 +8,8 @@ For one-line definitions, see [`GLOSSARY.md`](GLOSSARY.md). For every number, fi
 in the data files (juz, page, `GEN`…), see [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
 
 > All examples are real rows from our copy of the Quranic Arabic Corpus (QAC v0.4).
-> Counts marked *(provisional)* came from a quick text search. They become official
-> once the M1 parsing code reproduces them and they're added to the verification checks.
+> Counts marked *(provisional)* came from a quick text search and aren't checked by a test yet.
+> Unmarked counts are checked in `tests/test_qac.py`.
 
 ---
 
@@ -68,7 +68,8 @@ That's one written word but three pieces of meaning:
 
 QAC calls each piece a **segment**. That's why our data has two different totals:
 
-- **77,429 words** (pieces of text between spaces)
+- **77,429 words** (QAC's count of written words; splitting the text on spaces gives more, because
+  of pause marks: see `DATA_DICTIONARY.md` section 1)
 - **128,219 segments** (the pieces those words split into)
 
 Both numbers are correct; they count different things. The site always says which one it means.
@@ -105,7 +106,7 @@ spellings depending on its grammatical role in the sentence:
 | كِتَٰبُ *kitābu* | 11 | "**the** book", as a subject |
 | … | … | |
 
-All of these share one lemma, **كِتَٰب (kitāb)**: 260 occurrences in total *(provisional)*.
+All of these share one lemma, **كِتَٰب (kitāb)**: 260 occurrences in total.
 
 **Why it matters:** if you search for one spelling you might find 11. If you search by lemma you
 find 260. A tool that only matches spellings quietly gives you the wrong answer.
@@ -117,14 +118,15 @@ Patterns of vowels and extra letters are wrapped around the root to make related
 
 The root **ك ت ب (k-t-b)** carries the idea of *writing*:
 
-| Word | Meaning | Lemma occurrences *(provisional)* |
+| Word | Meaning | Lemma occurrences |
 |---|---|---|
 | كِتَٰب *kitāb* | book, scripture | 260 |
 | كَتَبَ *kataba* | he wrote / prescribed | 49 |
 | كَاتِب *kātib* | scribe | 6 |
 | مَكْتُوب *maktūb* | written | 1 |
 
-All the k-t-b words together: 319 segments *(provisional)*.
+All the k-t-b words together: 319 segments. (kitāb, kataba and the 319 are checked by tests;
+kātib and maktūb are still *(provisional)*.)
 
 Another root you've already seen, from the first verse: **ر ح م (r-ḥ-m)**, *mercy* →
 رَحْمَٰن *raḥmān* (the Most Merciful), رَحِيم *raḥīm* (the Especially Merciful), رَحْمَة *raḥmah* (mercy).

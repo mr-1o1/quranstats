@@ -8,6 +8,11 @@ This page explains **every number, field and code** in our three data files, in 
 **Status column:** ✅ = checked by an automated test in `tests/` · 🔢 = counted from the file but
 not yet tested, so treat it as provisional until a test reproduces it.
 
+> **Why the 🔢 mark matters:** this page first said QAC has 1,803 roots. That came from a quick
+> search pattern that ran past the end of a line and counted junk. When the real parser and its
+> test were written (issue #7), the number turned out to be **1,642**. Provisional numbers are
+> wrong until proven right.
+
 ---
 
 ## 1. The headline numbers
@@ -28,10 +33,10 @@ not yet tested, so treat it as provisional until a test reproduces it.
 | **604** | pages of the standard Madina Mushaf | metadata | 🔢 |
 | **15** | places of prostration (sajda) | metadata | 🔢 |
 | **82,260** | pieces of text between spaces in the Tanzil verses | text | 🔢 |
-| **77,429** | words, according to QAC | QAC | 🔢 (issue #7) |
-| **128,219** | segments (word pieces) in QAC | QAC | 🔢 (issue #7) |
-| **1,803** | distinct roots in QAC | QAC | 🔢 (issue #7) |
-| **4,832** | distinct lemmas in QAC | QAC | 🔢 (issue #7) |
+| **77,429** | words, according to QAC | QAC | ✅ |
+| **128,219** | segments (word pieces) in QAC | QAC | ✅ |
+| **1,642** | distinct roots in QAC | QAC | ✅ |
+| **4,832** | distinct lemmas in QAC | QAC | ✅ |
 
 > **Why 82,260 and 77,429 aren't the same "word count":** the difference is 4,831.
 > Tanzil's text has small *pause marks* (ۚ ۖ ۗ …) and the sajda sign ۩, each separated by spaces,
